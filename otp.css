@@ -1,0 +1,204 @@
+/* ==========================================================================
+   TWO-FACTOR AUTHENTICATION (OTP) SECURITY STYLESHEET
+   Matches dark/purple login framework aesthetics 
+   ========================================================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a; /* Dark uniform background wrapper */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base wrapper grid centering standard */
+.otp-container-wrapper {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Text descriptions orientation */
+.otp-header-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.otp-header-section h1 {
+    font-size: 26px;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.otp-header-section p {
+    color: #aaaaaa;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Core Form Card Elements container */
+.otp-card {
+    background: #242424; /* Elevated container workspace background */
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    padding: 40px 30px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    border-left: 5px solid #7c3aed; /* Highlight branding strip */
+    text-align: center;
+}
+
+/* Security Pill Badge Layout */
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: rgba(124, 58, 237, 0.12);
+    color: #a78bfa;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    border: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+.security-badge svg {
+    stroke: #a78bfa;
+}
+
+/* Six-Box Grid Alignment Framework */
+.otp-inputs-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0 35px 0;
+}
+
+.otp-box {
+    width: 100%;
+    max-width: 54px;
+    height: 56px;
+    border: 2px solid #444444;
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    background-color: #333333;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    font-family: inherit;
+}
+
+.otp-box:focus {
+    border-color: #7c3aed; /* Bright corporate violet ring highlight */
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+    background-color: #3d3d3d;
+    outline: none;
+}
+
+/* Submit Action Execution buttons */
+.otp-action-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.otp-action-btn:hover {
+    opacity: 0.95;
+}
+
+.otp-action-btn:active {
+    transform: scale(0.99);
+}
+
+/* Navigation footer elements logic layout rules */
+.otp-footer-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+.otp-footer-nav a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s ease;
+}
+
+.otp-footer-nav a:hover {
+    color: #c084fc;
+    text-decoration: underline;
+}
+
+.otp-footer-nav .divider {
+    color: #444444;
+    font-weight: 400;
+    user-select: none;
+}
+
+/* Form Message Response validation banners */
+.otp-error-box {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 4px solid #ef4444;
+    text-align: left;
+    line-height: 1.4;
+}
+
+.otp-success-box {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 4px solid #10b981;
+    text-align: left;
+    line-height: 1.4;
+}
+
+/* Adaptive mobile configurations rendering constraints optimization */
+@media (max-width: 400px) {
+    .otp-inputs-grid {
+        gap: 6px;
+    }
+    .otp-box {
+        height: 48px;
+        font-size: 20px;
+    }
+}

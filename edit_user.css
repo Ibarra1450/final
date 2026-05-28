@@ -1,0 +1,162 @@
+/* ==========================================================================
+   EDIT USER MANAGEMENT STYLESHEET
+   Matches dark/purple administrative layout system styling properties
+   ========================================================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #111827; /* Deep workspace slate dark matching admin dashboard */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f3f4f6;
+    min-height: 100vh;
+}
+
+/* Flexbox layout alignment container wrapper */
+.edit-container-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Centralized administrative edit record presentation card */
+.edit-card {
+    background-color: #1f2937; /* Off-black sleek card tint */
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    box-sizing: border-box;
+}
+
+.edit-title {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.edit-subtitle {
+    margin: 0 0 28px 0;
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.5;
+}
+
+/* Modular form component structure rows */
+.edit-form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #d1d5db;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.edit-form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #374151; /* Dark input textboxes */
+    border: 1px solid #4b5563;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 15px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+.edit-form-group input:focus {
+    outline: none;
+    border-color: #7c3aed; /* Accent purple selection halo highlight */
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+
+.edit-form-group input::placeholder {
+    color: #6b7280;
+}
+
+/* Actions button structural alignment block */
+.edit-btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.edit-btn-submit {
+    flex: 2;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.edit-btn-submit:hover {
+    opacity: 0.95;
+}
+
+.edit-btn-submit:active {
+    transform: scale(0.98);
+}
+
+.edit-btn-cancel {
+    flex: 1;
+    padding: 13px 20px;
+    background-color: #4b5563;
+    color: #e5e7eb;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.edit-btn-cancel:hover {
+    background-color: #374151;
+    color: #ffffff;
+}
+
+/* System Chocolate Bar pop-up notice fallback rules */
+.chocolate-bar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 24px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Layout responsiveness optimizations */
+@media (max-width: 480px) {
+    .edit-card {
+        padding: 24px;
+    }
+    .edit-btn-group {
+        flex-direction: column;
+    }
+    .edit-btn-submit, .edit-btn-cancel {
+        width: 100%;
+    }
+}

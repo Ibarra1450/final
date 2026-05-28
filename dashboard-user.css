@@ -1,0 +1,423 @@
+/* ==========================================================================
+   WEBSECURE System Portal - Core Theme Variables (IT Ops/SecOps Theme)
+   ========================================================================== */
+:root {
+    --bg-primary: #0f172a;       /* Slate 900 - Dark Cyber Background */
+    --bg-secondary: #1e293b;     /* Slate 800 - Panel Cards Counter */
+    --bg-tertiary: #334155;      /* Slate 700 - Input Backgrounds */
+    --border-color: #334155;     /* Structural Grid Lines */
+    --text-main: #f8fafc;        /* Slate 50 - High Contrast Text */
+    --text-muted: #94a3b8;       /* Slate 400 - Low Priority Technical Data */
+    
+    /* Cyber Terminal System States */
+    --accent-blue: #38bdf8;      /* Cyber Blue - Primary Actions & Focus */
+    --accent-blue-hover: #0ea5e9;
+    --system-green: #4ade80;     /* System Online / Optimal / Safe */
+    --system-red: #f87171;       /* Breach / Error / Alert Outage */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    letter-spacing: -0.2px;
+}
+
+.portal-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================================================
+   HEADER BUTTONS, NAVIGATION & LOGO INTERACTION
+   ========================================================================== */
+
+/* Top Command Header Bar */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    gap: 16px;
+}
+
+.main-header h1 {
+    color: var(--text-main);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Upper Right Controls Grid (Wrapper grouping actions with the brand graphic) */
+.header-actions-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Cyber Terminal Branding Frame (Aligned strictly upper right) */
+.dashboard-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    width: auto;
+    padding: 4px 8px;
+    background-color: rgba(9, 13, 22, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.dashboard-logo-container img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    /* Soft cyan glow layer match for the SecOps aesthetic theme layout */
+    filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.25));
+}
+
+/* Destructive Action - Logout Button configured for SysAdmin Console */
+.header-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    background-color: rgba(248, 113, 113, 0.1);
+    color: var(--system-red);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+}
+
+.header-logout-btn:hover {
+    background-color: var(--system-red);
+    color: #0f172a;
+    border-color: var(--system-red);
+    box-shadow: 0 0 12px rgba(248, 113, 113, 0.4);
+}
+
+.portal-main {
+    flex-grow: 1;
+    background-color: var(--bg-primary);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+}
+
+/* System Live Active Status Token */
+.session-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(74, 222, 128, 0.1);
+    color: var(--system-green);
+    font-size: 11px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Active breathing terminal blinker node layout */
+.session-badge::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--system-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--system-green);
+}
+
+/* ==========================================================================
+   GRID & LAYOUT MODULES
+   ========================================================================== */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.mt-4 {
+    margin-top: 16px;
+}
+
+/* Hardware Dashboard Node Component */
+.panel-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+}
+
+.panel-card.span-2 {
+    grid-column: span 2;
+}
+
+/* Dark Minimal Core Node Heading Block */
+.panel-card .panel-header {
+    background: #111827; /* Near pure pitch black layout accentuation */
+    margin: -20px -20px 0 -20px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 7px 7px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-card .panel-header h2 {
+    margin: 0;
+    color: var(--accent-blue);
+    font-size: 11px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Data Feed Key-Value Arrays */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.info-value {
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Highlight Matrix stats explicitly */
+.info-value.stat-highlight {
+    color: var(--accent-blue);
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+}
+
+/* System Health Tokens */
+.health-badge {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.health-badge.good {
+    background-color: rgba(74, 222, 128, 0.15);
+    color: var(--system-green);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+/* ==========================================================================
+   INPUTS & CONTROL FIELDS
+   ========================================================================== */
+
+.form-group {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-main);
+    background-color: var(--bg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: all 0.15s ease-in-out;
+}
+
+/* Cyber Focus Outline Event */
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.form-group input:disabled {
+    background-color: var(--bg-tertiary);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    border-color: transparent;
+}
+
+/* Primary Execution Controls */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: all 0.15s ease-in-out;
+}
+
+.btn-teal {
+    background-color: var(--accent-blue);
+    color: #0f172a;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+.btn-teal:hover {
+    background-color: var(--accent-blue-hover);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+}
+
+/* ==========================================================================
+   ENTRY DATA DECK & REALTIME LOG MATRIX
+   ========================================================================== */
+
+.entry-log-container {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: #090d16; /* Clean Terminal Backplane styling overlay */
+}
+
+/* Custom Scrollbar rendering rules for SysOps aesthetic metrics */
+.entry-log-container::-webkit-scrollbar {
+    width: 6px;
+}
+.entry-log-container::-webkit-scrollbar-track {
+    background: #090d16;
+}
+.entry-log-container::-webkit-scrollbar-thumb {
+    background: var(--bg-tertiary);
+    border-radius: 3px;
+}
+
+.entry-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.entry-table th, .entry-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.entry-table th {
+    background-color: #111827;
+    position: sticky;
+    top: 0;
+    color: var(--accent-blue);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+.entry-table tr {
+    background-color: #090d16;
+    color: var(--text-muted);
+}
+
+/* Matrix scanning active row highlight triggers */
+.entry-table tr:hover {
+    background-color: rgba(56, 189, 248, 0.04) !important;
+    color: var(--text-main);
+}
+
+/* Standard Raw Activity log string configurations */
+.activity-log pre {
+    background-color: #090d16;
+    color: #34d399; /* Terminal Green text logs output */
+    padding: 14px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE OVERRIDES
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .portal-main {
+        padding: 20px 14px;
+    }
+    
+    .panel-card.span-2 {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 540px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .header-actions-wrapper {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

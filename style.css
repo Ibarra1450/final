@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Authentication & Modal Controls - SecOps System Stylesheet
+   ========================================================================== */
+
+/* Universal Reset Override */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0f172a;       /* Slate 900 - Main Canvas Background */
+    --bg-secondary: #1e293b;     /* Slate 800 - Cards / Surface Components */
+    --bg-tertiary: #334155;      /* Slate 700 - Active Inputs / Dividers */
+    --border-color: #334155;     /* Structural Grid Borders */
+    --text-main: #f8fafc;        /* Slate 50 - High Readability Body */
+    --text-muted: #94a3b8;       /* Slate 400 - Captions / Parameters Labels */
+    
+    /* Cyber Terminal System States */
+    --accent-blue: #38bdf8;      /* Cyber Blue - Focus / Links / Interactive UI */
+    --accent-blue-hover: #0ea5e9;
+    --system-green: #4ade80;     /* Code Validation Success State */
+    --system-amber: #fbbf24;     /* Modified Alert State */
+    --system-red: #f87171;       /* Operational Security Intercept Error */
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Base Authentication Card Layout Structure */
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 16px;
+}
+
+.auth-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.auth-card h2, h2 {
+    color: var(--text-main);
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.auth-card p, p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.auth-card .security-info {
+    color: var(--accent-blue);
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* ==========================================================================
+   INPUT FIELDS & FORM BINDINGS
+   ========================================================================== */
+
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 0.75rem;
+    background: #090d16;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 100%;
+    color: var(--text-main);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* Native Form Engine State Validation overrides */
+input:invalid:not(:placeholder-shown) {
+    border-color: var(--system-red);
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: var(--system-green);
+}
+
+/* ==========================================================================
+   DYNAMIC HELPER TEXT & TERMINAL VALIDATION FEEDBACK
+   ========================================================================== */
+
+.form-group small,
+.help-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.form-group small {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    transition: all 0.2s ease;
+}
+
+/* Error feedback runtime injection styles */
+.form-group small.error-hint {
+    border-left: 3px solid var(--system-red);
+    color: var(--system-red);
+    background: rgba(248, 113, 113, 0.05);
+    display: block !important;
+}
+
+/* Success validation injection styles */
+.form-group small.success-hint {
+    border-left: 3px solid var(--system-green);
+    color: var(--system-green);
+    background: rgba(74, 222, 128, 0.05);
+    display: block !important;
+}
+
+/* Hide fallback native labels when state modifiers aren't active */
+.form-group small:not(.error-hint):not(.success-hint) {
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-group small.error-hint,
+.form-group small.success-hint {
+    animation: slideDown 0.2s ease forwards;
+}
+
+/* ==========================================================================
+   OTP BLOCK MATRIX (Multi-factor Node Authenticator)
+   ========================================================================== */
+
+.otp-inputs {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.otp-box {
+    width: 50px;
+    height: 60px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 28px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    text-align: center;
+    color: var(--accent-blue);
+    background: #090d16;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+}
+
+.otp-box:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+.otp-box::placeholder {
+    color: #475569;
+}
+
+/* Custom Dropdown Styling overrides */
+select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 40px;
+}
+
+option {
+    background-color: var(--bg-secondary);
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   BUTTONS, CONSOLE CALLOUTS & INTERACTION
+   ========================================================================== */
+
+button, 
+.verify-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--accent-blue);
+    color: #0f172a;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    margin-bottom: 16px;
+}
+
+button:hover,
+.verify-btn:hover:not(:disabled) {
+    background-color: var(--accent-blue-hover);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+button:disabled,
+.verify-btn:disabled {
+    opacity: 0.4;
+    background-color: var(--bg-tertiary);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--accent-blue-hover);
+}
+
+/* Reset / Cancel Forms Escape Button */
+a.button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-tertiary);
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+    transition: background 0.15s ease;
+}
+
+a.button:hover {
+    background: #475569;
+    color: var(--text-main);
+}
+
+/* Global Platform Destructive Control Nodes (Logout UI) */
+.logout-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--system-red);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.logout-btn:hover {
+    background: var(--system-red);
+    color: #0f172a;
+    border-color: var(--system-red);
+}
+
+/* ==========================================================================
+   APP DIALOG MESSAGES & CONSOLE STATUS BLOCKS
+   ========================================================================== */
+
+.error-message,
+.message.error {
+    display: block;
+    background: rgba(248, 113, 113, 0.08);
+    color: var(--system-red);
+    padding: 1rem;
+    border-radius: 4px;
+    border-left: 4px solid var(--system-red);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    font-size: 14px;
+    text-align: left;
+}
+
+.success-message,
+.message.success {
+    display: block;
+    background: rgba(74, 222, 128, 0.08);
+    color: var(--system-green);
+    padding: 1rem;
+    border-radius: 4px;
+    border-left: 4px solid var(--system-green);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* Form Node Monitoring Diagnostics Blocks */
+.dashboard-stats,
+.dashboard-actions {
+    margin: 20px 0;
+    padding: 16px;
+    background: #111827;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.dashboard-stats { border-left: 4px solid var(--accent-blue); }
+.dashboard-actions { border-left: 4px solid var(--system-amber); }
+
+.stat-item {
+    margin: 10px 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    color: var(--text-main);
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.dashboard-actions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.dashboard-actions li {
+    margin: 8px 0;
+}
+
+.dashboard-actions a {
+    color: var(--system-amber);
+    text-decoration: none;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+}
+
+.dashboard-actions a:hover {
+    background: rgba(251, 191, 36, 0.08);
+}
+
+/* ==========================================================================
+   APP-LEVEL TOP BANNER (Toast Notification Layout)
+   ========================================================================== */
+
+.chocolate-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--accent-blue);
+    color: #0f172a;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    text-align: center;
+    padding: 1rem;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    transform: translateY(-100%);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1000;
+}
+
+.chocolate-bar.error {
+    background: var(--system-red);
+    color: #0f172a;
+}
+
+.chocolate-bar.show {
+    transform: translateY(0);
+}
+
+.chocolate-bar.hidden {
+    display: none;
+}
+
+.auth-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.auth-footer a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-footer a:hover {
+    color: var(--accent-blue);
+}
+
+.auth-footer .divider {
+    color: var(--border-color);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN INTERFACE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    .auth-card {
+        padding: 24px 16px;
+    }
+
+    .otp-box {
+        width: 42px;
+        height: 52px;
+        font-size: 22px;
+    }
+
+    .otp-inputs {
+        gap: 8px;
+    }
+
+    .form-group small {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+}
